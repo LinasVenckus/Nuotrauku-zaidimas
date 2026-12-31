@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Atsiminimų žaidimas</title>
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#203b35;background:#f4f1e9;--ink:#203b35;--muted:#68776c;--forest:#285e50;--deep:#174438;--gold:#ab8134;--line:#e1ded1;--paper:#fffdf8;--green:#23824e;--red:#bd4343;font-size:15px}
+*{box-sizing:border-box}body{margin:0}main{max-width:1450px;margin:auto;padding:clamp(16px,3vw,36px) clamp(12px,2.4vw,36px) 25px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:15px}.brand-mark{background:#e5e9d8;border:1px solid #d5dac5;border-radius:20px;display:grid;place-items:center;width:64px;height:64px;flex-shrink:0;font-size:30px}
+h1{font:400 clamp(30px,4.7vw,52px)/1.07 Georgia,serif;letter-spacing:-.05em;margin:0 0 7px;color:var(--deep)}h2{font-size:clamp(18px,2vw,22px);letter-spacing:-.035em;margin:0;color:var(--deep)}p{margin:0;line-height:1.5;color:var(--muted)}
+button,.button,select{font:inherit;font-weight:650;cursor:pointer;min-height:44px;border-radius:11px;border:1px solid transparent;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;text-align:center;touch-action:manipulation;color:white;background:var(--forest);transition:background .15s,box-shadow .15s}
+button:hover:not(:disabled),.button:hover{box-shadow:0 3px 12px #17443820}button:disabled{opacity:.42;cursor:not-allowed}.secondary,select{color:var(--ink);background:#fffdf8;border-color:#d6dace}.secondary:hover:not(:disabled){background:#f0f3e8}button:focus-visible,select:focus-visible,.button:focus-visible{outline:3px solid #cfa44b;outline-offset:3px}.mini{font-size:12px;padding:7px 10px;min-height:38px;border-radius:8px;color:var(--ink);border:1px solid #d9ddd1;background:#fffdf8}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(13px,2vw,23px);margin-bottom:15px;box-shadow:0 4px 20px #334c3110}.setup-top,.setup-bottom,.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.setup-top h2{margin-bottom:4px}.setup-top>div:first-child{flex:1 1 200px}.setup-top p{font-size:13px;overflow-wrap:anywhere}.controls{display:flex;gap:7px;flex-wrap:wrap}.controls>*{font-size:13px}.setup-bottom{justify-content:flex-start;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.setup-bottom label{font-size:13px;font-weight:700;color:var(--muted)}.setup-bottom button,.setup-bottom select{font-size:13px}.dashboard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.stat{padding:16px 18px;background:var(--paper);border:1px solid var(--line);border-radius:15px;min-width:0;display:flex;flex-direction:column;gap:5px}.stat-label{font-size:12px;color:var(--muted);font-weight:650}.stat strong{font:600 clamp(23px,3vw,33px)/1.15 system-ui;letter-spacing:-.05em;white-space:nowrap;font-variant-numeric:tabular-nums}.stat-note{font-size:11px;color:var(--muted)}.progress-stat{background:#214e42;color:#fff;border-color:#214e42}.progress-stat .stat-label{color:#d8e6d9}.progress-track{height:6px;border-radius:10px;background:#ffffff30;margin:6px 0 3px;overflow:hidden}.progress-track>div{height:100%;width:0;background:#d7c78c;border-radius:10px;transition:width .25s}.play-nav{display:flex;gap:8px;justify-content:flex-end;margin-bottom:14px}.play-nav>*{font-size:13px}
+.section-head{align-items:flex-start;margin-bottom:15px}.section-head p{font-size:13px;margin-top:3px}.count{font-size:13px;color:var(--forest);background:#e5ece0;border-radius:99px;padding:4px 8px;vertical-align:middle}.count:empty{display:none}#timelineCount{font-size:13px;color:var(--muted)}
+.photo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}.photo{border:2px solid #eae5d8;background:#f9f6ec;border-radius:13px;padding:6px;min-width:0;overflow:hidden;position:relative;transition:border-color .15s,background .15s}.photo.selected{border-color:var(--forest);background:#e4eee2;box-shadow:0 0 0 2px #b1c9b7}.photo.correct{border-color:var(--green);background:#eaf6e8}.photo.wrong{border-color:var(--red);background:#fff0ed}.pick{display:block;width:100%;padding:0;min-height:0;border:0;border-radius:8px;overflow:hidden;background:#e6e5dc;position:relative}.pick img{display:block;width:100%;aspect-ratio:1.12;object-fit:cover}.photo-info{padding:6px 2px 0;display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;font-size:12px;font-weight:700}.photo-info .mini{min-height:34px;padding:4px 7px;font-size:11px}.photo-info .remove{margin-left:auto}.tag{display:inline-flex;align-items:center;gap:4px;position:absolute;top:11px;left:11px;padding:4px 7px;border-radius:20px;background:#fffef0ed;color:var(--ink);font-size:11px;font-weight:800;pointer-events:none}.photo.correct .tag{background:#247e4c;color:white}.photo.wrong .tag{background:#bc4747;color:white}.feedback{padding:8px 3px 2px;font-size:12px;line-height:1.4;overflow-wrap:anywhere}.feedback b{display:block;font-size:15px}.slot-label{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 7px}.number{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:#e8eade;color:var(--forest);font-weight:800}.slot{min-width:0}.empty{width:100%;aspect-ratio:1.02;min-height:100px;border:2px dashed #d1d6c6;background:#f8f7ef;color:#788676;font-weight:500;line-height:1.4;font-size:13px;padding:10px;flex-direction:column;gap:5px}.empty:before{content:"＋";font-size:26px;color:#a6afa0;font-weight:300}.empty.ready{border-color:#6e9c81;background:#edf5e9;color:#285e50}.direction{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;font-weight:700;margin-bottom:15px}.arrow{flex:1;height:1px;background:#c4cbb8;position:relative}.arrow:after{content:"";position:absolute;right:0;top:-3px;border-left:7px solid #8e9b86;border-top:3px solid transparent;border-bottom:3px solid transparent}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.placeholder{grid-column:1/-1;text-align:center;color:var(--muted);background:#f5f4ec;padding:24px 12px;border-radius:12px}.selection{position:sticky;top:7px;z-index:10;display:flex;align-items:center;gap:8px;background:#e7f0e2;border:1px solid #92b49c;padding:8px 10px;border-radius:14px;margin-bottom:11px;box-shadow:0 5px 16px #284a3830}.selection img{width:42px;height:42px;object-fit:cover;border-radius:8px}.selection span{font-size:13px;font-weight:700;flex:1}#timelineSection,#photoSection{scroll-margin-top:83px}
+.result{border:1px solid #d2e0cc;background:#f1f6eb;border-radius:17px;padding:clamp(14px,2vw,24px);margin-top:20px}.result-head{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.score-ring{--score:0%;width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--forest) 0 var(--score),#dce4d5 var(--score) 100%);display:grid;place-items:center;flex-shrink:0}.score-ring-inner{width:100px;height:100px;background:#f1f6eb;border-radius:50%;display:grid;place-items:center;font-size:29px;font-weight:750;letter-spacing:-1px}.result-title{font:400 clamp(22px,3vw,35px)/1.1 Georgia,serif;color:var(--deep);margin-bottom:6px}.result-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:18px}.metric{border:1px solid #dce5d4;border-radius:11px;padding:12px;background:#fffdf8;display:flex;flex-direction:column;gap:5px}.metric strong{font-size:23px;letter-spacing:-.035em}.metric span{font-size:12px;color:var(--muted)}.result-bar{height:12px;background:#c74b4b;border-radius:9px;overflow:hidden;margin:16px 0 7px;display:flex}.result-bar div{background:#26874f}.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.dot.green{background:var(--green)}.dot.red{background:var(--red)}.explanation{font-size:12px;color:var(--muted);margin-top:11px}.history-panel .section-head{margin-bottom:12px}.history-row{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:8px;font-size:13px;align-items:center;padding:11px 0;border-top:1px solid #e7e6dc}.history-row strong{color:var(--forest)}.history-row span{color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:11px;margin:18px 4px}
+dialog{background:#112e25;color:white;border:0;padding:12px;border-radius:16px;max-width:96vw;max-height:93vh;overflow:hidden}dialog::backdrop{background:#091b16d9}dialog img{max-width:90vw;max-height:77vh;object-fit:contain;display:block;margin:auto}.close{position:absolute;top:18px;right:18px;background:#fffdf8;color:var(--deep);min-height:42px}.zoomnav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;font-size:13px}.zoomnav span{text-align:center}[hidden]{display:none!important}
+@media(max-width:1050px){.photo-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:780px){.photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:13px}.brand-mark{width:48px;height:48px;font-size:24px}.setup-top .controls{width:100%}.controls>*{flex:1 1 120px}.setup-bottom{gap:7px}.setup-bottom button{flex:1 1 125px}.result-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.play-nav{justify-content:stretch}.play-nav>*{flex:1}}
+@media(max-width:480px){main{padding:14px 10px 23px}header{align-items:flex-start;gap:6px;margin-bottom:16px}.brand{gap:8px}.brand-mark{display:none}header p{font-size:13px}#fullscreen{font-size:0;padding:8px 11px}#fullscreen:after{content:"⛶";font-size:20px}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.panel{border-radius:15px}.setup-bottom label{flex:1 1 100%}.setup-bottom select{width:100%}.play-nav>*{font-size:12px;padding:9px 5px;min-width:0}.actions button{flex:1 1 135px}.result-head{gap:13px}.score-ring{width:99px;height:99px}.score-ring-inner{width:83px;height:83px;font-size:25px}.metric{padding:10px}.history-row{font-size:11px;gap:4px}.tag{top:9px;left:9px}.selectionJump{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.pick:disabled{opacity:1;cursor:default}
+.photo-info .remove{min-width:37px}
+
+/* Aiškus nuotraukų įkėlimo laukas */
+.dropzone{display:flex;align-items:center;gap:14px;margin-top:16px;padding:18px 20px;border:2px dashed #9eae9d;border-radius:15px;background:#f4f7ef;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.dropzone:hover,.dropzone.dragover{background:#e5f0e2;border-color:var(--forest)}
+.dropzone.dragover{transform:scale(1.005);box-shadow:0 0 0 3px #285e5020}
+.drop-icon{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:12px;background:#e0e9dc;color:var(--forest);font-size:27px;font-weight:700}
+.dropzone strong,.dropzone span{display:block}.dropzone strong{font-size:15px}.dropzone span{font-size:12px;color:var(--muted);margin-top:3px}
+.photo[draggable="true"]{cursor:grab}.photo[draggable="true"]:active{cursor:grabbing}
+.slot.drop-target{outline:3px solid #6e9c81;outline-offset:4px;border-radius:12px;background:#edf5e9}
+@media(max-width:480px){.dropzone{padding:14px;gap:10px}.dropzone span{line-height:1.35}.drop-icon{flex-basis:38px;height:38px}}
+
+.slot-date{font-weight:700;font-size:1.15rem}
+
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><div class="brand-mark" aria-hidden="true">⌛</div><div><h1>Atsiminimų žaidimas</h1><p>Sudėliokite nuotraukas nuo seniausios iki naujausios.</p></div></div>
+<button id="fullscreen" class="secondary">⛶ Visas ekranas</button>
+</header>
+<section class="setup panel" aria-label="Žaidimo nustatymai">
+<div class="setup-top"><div><h2>Nuotraukų albumas</h2><p id="status" role="status">Pasirinkite nuotraukas arba nutempkite jas į pažymėtą lauką. Failai lieka jūsų įrenginyje.</p></div>
+<div class="controls">
+<label class="button secondary" for="folder">📁 Pasirinkti nuotraukų aplanką</label>
+<input id="folder" type="file" webkitdirectory multiple hidden>
+<label class="button" for="files">＋ Pasirinkti nuotraukas</label>
+<input id="files" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.avif,.bmp" multiple hidden></div></div>
+<div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Nutempkite nuotraukas čia arba pasirinkite failus">
+<div class="drop-icon">⇩</div><div><strong>Nutempkite nuotraukas čia</strong><span>arba pasirinkite jas mygtuku aukščiau · JPG, PNG, WEBP, GIF</span></div>
+</div>
+<div class="setup-bottom"><label for="round">Raundo dydis</label><select id="round"><option value="all">Visos nuotraukos</option><option value="5">Greitas – 5</option><option value="10">Standartinis – 10</option><option value="20">Ilgas – 20</option></select><button id="restart" class="secondary" disabled>↻ Naujas raundas</button><button id="undo" class="secondary" disabled>↶ Atšaukti veiksmą</button></div>
+</section>
+<section class="dashboard" aria-label="Raundo statistika">
+<div class="stat progress-stat"><span class="stat-label">Sudėliota</span><strong id="progress">0 / 0</strong><div class="progress-track"><div id="progressFill"></div></div></div>
+<div class="stat"><span class="stat-label">Laikas</span><strong id="timer">00:00</strong><span class="stat-note">Nuo pirmo ėjimo</span></div>
+<div class="stat"><span class="stat-label">Ėjimai</span><strong id="moves">0</strong><span class="stat-note">Perkėlimai ir sukeitimai</span></div>
+<div class="stat"><span class="stat-label">Geriausias rezultatas</span><strong id="best">—</strong><span class="stat-note" id="bestNote">Šiam nuotraukų rinkiniui</span></div>
+</section>
+<div class="play-nav"><button id="toPhotos" class="secondary">↑ Nuotraukos</button><button id="toTimeline" class="secondary">↓ Laiko juosta</button><button id="checkTop" disabled>Patikrinti</button></div>
+<div id="selection" class="selection" hidden><img id="selectionImg" alt=""><span id="selectionText"></span><button id="selectionJump" class="mini">Rinktis vietą ↓</button><button id="cancelSelection" class="mini">✕</button></div>
+<section class="panel" id="photoSection">
+<div class="section-head"><div><h2>Nuotraukos <span id="remaining" class="count"></span></h2><p>Nutempkite nuotrauką į norimą vietą arba palieskite nuotrauką, tada vietą laiko juostoje.</p></div></div>
+<div id="pool" class="photo-grid"></div>
+</section>
+<section class="panel" id="timelineSection">
+<div class="section-head"><div><h2>Jūsų laiko juosta</h2><p>Jau įdėtas nuotraukas galite sukeisti vietomis.</p></div><span id="timelineCount"></span></div>
+<div class="direction"><span>Seniausia</span><span class="arrow"></span><span>Naujausia</span></div>
+<div id="timeline" class="photo-grid"></div>
+<div class="actions"><button id="check" disabled>✓ Patikrinti atsakymus</button><button id="solution" class="secondary" disabled>Rodyti teisingą tvarką</button><button id="retry" class="secondary" disabled>↻ Bandyti dar kartą</button></div>
+<div id="result" class="result" hidden aria-live="polite"></div>
+</section>
+<section class="panel history-panel" aria-label="Ankstesnių raundų rezultatai">
+<div class="section-head"><div><h2>Rezultatų istorija</h2><p>Išsaugoma tik šioje naršyklėje, jei ji leidžia vietinę saugyklą.</p></div><button id="clearHistory" class="mini">Išvalyti istoriją</button></div>
+<div id="history"></div>
+</section>
+<footer>Datos nustatomos pagal failų pavadinimus (pvz., 2004-07-12.jpg). Nuotraukos apdorojamos tik jūsų naršyklėje ir niekur neįkeliamos.</footer>
+</main>
+<dialog id="zoom"><button id="closeZoom" class="close" aria-label="Uždaryti">✕</button><img id="zoomImg" alt="Padidinta nuotrauka"><div class="zoomnav"><button id="prevZoom" class="mini">← Ankstesnė</button><span id="zoomLabel"></span><button id="nextZoom" class="mini">Kita →</button></div></dialog>
+<script>
+window.PHOTOS = [];
+"use strict";
+const $=id=>document.getElementById(id);
+const ext=/\.(jpe?g|png|webp|gif|avif|bmp)$/i;
+const storageKey="atsiminimu-zaidimas-history-v2";
+let album=[],photos=[],order=[],slots=[],selected=null,checked=false,solved=false,source="img",objectUrls=[],undoStack=[],moves=0,startTime=null,score=null,zoomId=null;
+let history=[];try{const data=JSON.parse(localStorage.getItem(storageKey)||"[]");if(Array.isArray(data))history=data.filter(x=>x&&Number.isFinite(x.percent)&&Number.isFinite(x.total)).slice(0,40)}catch{}
+function parseDate(filename){
+ const n=filename.replace(ext,""),m=n.match(/^(\d{4})(?:[-_.](\d{1,2})(?:[-_.](\d{1,2}))?)?(?:\s*[_ -][^\d].*|\s*\(\d+\)|_\d+)?$/);
+ if(!m)return null;
+ const y=+m[1],mo=m[2]?+m[2]:1,d=m[3]?+m[3]:1;
+ if(y<1000||mo<1||mo>12||d<1||d>31)return null;
+ const dt=new Date(Date.UTC(y,mo-1,d));
+ if(dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d)return null;
+ return {key:y*10000+mo*100+d,label:m[3]?`${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`:m[2]?`${y}-${String(mo).padStart(2,"0")}`:String(y)};
+}
+function shuffled(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x}
+function btn(text,cls,fn){const b=el("button",cls,text);b.type="button";b.onclick=fn;return b}
+function fingerprint(items){let h=2166136261;for(const c of items.map(p=>p.name).sort().join("\u0000")){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(16)}
+function groupKey(){return fingerprint(album)+"-"+photos.length}
+function timeText(seconds){return String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
+function elapsed(){return score?score.seconds:startTime===null?0:Math.max(0,Math.floor((Date.now()-startTime)/1000))}
+function updateLive(){$("timer").textContent=timeText(elapsed());$("moves").textContent=String(moves)}
+function reset(same=false){
+ if(!same){const count=$("round").value==="all"?album.length:Math.min(album.length,Number($("round").value));photos=shuffled(album).slice(0,count).map((p,id)=>({...p,id}))}
+ order=shuffled(photos.map(p=>p.id));slots=Array(photos.length).fill(null);selected=null;checked=false;solved=false;score=null;undoStack=[];moves=0;startTime=null;render();
+}
+function correctOrder(){return [...photos].sort((a,b)=>a.date.key-b.date.key)}
+function rankRange(id){const key=photos[id].date.key;let first=1,last=0;for(const p of photos){if(p.date.key<key)first++;if(p.date.key<=key)last++}return [first,last]}
+function rankOf(id){const [a,b]=rankRange(id);return a===b?String(a):`${a}–${b}`}
+function isCorrect(id,i){return id!==null&&photos[id].date.key===correctOrder()[i].date.key}
+function snapshot(){if(startTime===null)startTime=Date.now();undoStack.push(slots.slice());moves++}
+function locked(){return checked||solved}
+function choose(id){if(locked())return;if(selected===id){selected=null;render();return}const target=slots.indexOf(id);if(selected!==null&&target>=0){place(target);return}selected=id;render()}
+function place(i){
+ if(locked())return;
+ if(selected===null){if(slots[i]!==null)choose(slots[i]);return}
+ const from=slots.indexOf(selected);if(from===i){selected=null;render();return}
+ snapshot();const displaced=slots[i];slots[i]=selected;if(from>=0)slots[from]=displaced;selected=null;render();
+}
+function remove(i){if(locked()||slots[i]===null)return;snapshot();if(selected===slots[i])selected=null;slots[i]=null;render()}
+function undo(){if(locked()||!undoStack.length)return;slots=undoStack.pop();selected=null;moves++;render()}
+function zoom(id){zoomId=id;renderZoom();const d=$("zoom");if(d.showModal)d.showModal();else d.setAttribute("open","")}
+function renderZoom(){if(zoomId===null)return;const p=photos[zoomId];$("zoomImg").src=p.url;$("zoomLabel").textContent=locked()?p.date.label:""}
+function stepZoom(delta){if(zoomId===null||!order.length)return;zoomId=order[(order.indexOf(zoomId)+delta+order.length)%order.length];renderZoom()}
+function card(id,position=null){
+ const p=photos[id], box=el("div","photo"+(selected===id?" selected":""));
+ box.draggable=!locked();
+ box.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/photo-id",String(id));e.dataTransfer.effectAllowed="move";});
+ const show=locked()&&position!==null;const ok=show&&isCorrect(id,position);
+ if(show)box.classList.add(ok?"correct":"wrong");
+ const pick=btn("","pick",()=>choose(id));pick.setAttribute("aria-label",`Pasirinkti nuotrauką Nr. ${order.indexOf(id)+1}`);pick.setAttribute("aria-pressed",String(selected===id));pick.disabled=locked();
+ const img=el("img");img.src=p.url;img.alt=`Nuotrauka Nr. ${order.indexOf(id)+1}`;img.loading="lazy";img.onerror=()=>{img.alt="Nepavyko atidaryti nuotraukos"};pick.append(img);box.append(pick);
+ if(show||selected===id)box.append(el("span","tag",show?(ok?"✓ Teisingai":"✕ Neteisingai"):"✓ Pasirinkta"));
+ const info=el("div","photo-info");info.append(el("span","",""),btn("⤢ Padidinti","mini",()=>zoom(id)));
+ if(position!==null&&!locked()){const back=btn("↩","mini remove",()=>remove(position));back.setAttribute("aria-label","Grąžinti nuotrauką į sąrašą");info.append(back)}
+ box.append(info);
+ if(show){const fb=el("div","feedback");fb.append(el("b","",p.date.label));fb.append(el("span","",ok?"Teisinga vieta":"Neteisinga vieta"));box.append(fb)}
+ return box;
+}
+function calculateScore(){
+ const total=slots.length,correct=slots.filter((id,i)=>isCorrect(id,i)).length;
+ let goodPairs=0,pairs=0,longest=0,streak=0,distance=0;
+ for(let i=0;i<total;i++){
+  const id=slots[i],key=photos[id].date.key,[first,last]=rankRange(id),pos=i+1;
+  distance+=Math.max(first-pos,pos-last,0);
+  streak=isCorrect(id,i)?streak+1:0;longest=Math.max(longest,streak);
+  for(let j=i+1;j<total;j++){const next=photos[slots[j]].date.key;if(key===next)continue;pairs++;if(key<next)goodPairs++}
+ }
+ return {total,correct,percent:Math.round(100*correct/total),pairPercent:pairs?Math.round(goodPairs/pairs*100):null,goodPairs,pairs,longest,distance:distance/total,seconds:elapsed(),moves,key:groupKey(),at:Date.now()};
+}
+function saveHistory(){try{localStorage.setItem(storageKey,JSON.stringify(history))}catch{}}
+function finish(){
+ if(locked()||!photos.length||slots.some(id=>id===null))return;
+ score=calculateScore();checked=true;selected=null;history.unshift(score);history=history.slice(0,40);saveHistory();render();$("result").scrollIntoView({block:"start",behavior:"smooth"});
+}
+function metric(label,value){const d=el("div","metric");d.append(el("strong","",value),el("span","",label));return d}
+function resultView(){
+ const r=$("result");r.replaceChildren();if(!score){r.hidden=true;return}r.hidden=false;const s=score;
+ const head=el("div","result-head"), ring=el("div","score-ring");ring.style.setProperty("--score",s.percent+"%");ring.append(el("div","score-ring-inner",s.percent+"%"));
+ const heading=el("div");heading.append(el("div","result-title",s.correct===s.total?"Puikiai prisimenate!":s.percent>=50?"Puikus bandymas!":"Atsiminimai dar laukia atradimo"),el("p","",`${s.correct} iš ${s.total} nuotraukų tiksliose vietose.`));head.append(ring,heading);r.append(head);
+ const bar=el("div","result-bar"),fill=el("div");fill.style.width=s.percent+"%";bar.append(fill);r.append(bar);
+ const legend=el("div","legend");for(const [cls,text] of [["green",`${s.correct} teisingai`],["red",`${s.total-s.correct} neteisingai`]]){const q=el("span");q.append(el("i","dot "+cls),document.createTextNode(text));legend.append(q)}r.append(legend);
+ const metrics=el("div","result-stats");metrics.append(metric("Chronologijos tikslumas",s.pairPercent===null?"—":s.pairPercent+"%"),metric("Ilgiausia teisinga serija",s.longest+" / "+s.total),metric("Vidutinis nuokrypis nuo vietos",s.distance.toFixed(1).replace(".",",")+" v."),metric("Laikas",timeText(s.seconds)),metric("Atlikta ėjimų",String(s.moves)),metric("Teisingos poros",s.pairs?s.goodPairs+" / "+s.pairs:"—"));r.append(metrics);
+ r.append(el("p","explanation","Chronologijos tikslumas – teisinga tvarka sudėtų skirtingų datų nuotraukų porų dalis. Vienodos datos laikomos lygiavertėmis. Vidutinis nuokrypis rodo, keliomis vietomis vidutiniškai nutolta nuo tinkamos vietos."));
+ if(solved)r.append(el("p","explanation","Rodoma teisinga laiko juosta. Jūsų pirminis rezultatas nepakeistas."));
+}
+function historyView(){
+ const relevant=history.filter(h=>h.key===groupKey()),best=relevant.length?Math.max(...relevant.map(h=>h.percent)):null;$("best").textContent=best===null?"—":best+"%";
+ $("bestNote").textContent=relevant.length?`${relevant.length} išsaugoti raundai`:"Šiam albumui ir raundo dydžiui";
+ const root=$("history");root.replaceChildren();
+ if(!history.length){root.append(el("div","placeholder","Išspręskite pirmą raundą – čia atsiras rezultatai."));return}
+ for(const h of history.slice(0,8)){const row=el("div","history-row");const when=new Date(h.at);row.append(el("span","",Number.isFinite(when.getTime())?when.toLocaleString("lt-LT",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}):"Raundas"),el("strong","",h.percent+"%"),el("span","",h.correct+" / "+h.total+" nuotr."),el("span","",timeText(h.seconds||0)));root.append(row)}
+}
+function render(){
+ const pool=$("pool"),timeline=$("timeline");pool.replaceChildren();timeline.replaceChildren();
+ $("selection").hidden=selected===null;if(selected!==null){$("selectionImg").src=photos[selected].url;$("selectionText").textContent="Pasirinkta nuotrauka"}
+ const pending=order.filter(id=>!slots.includes(id));
+ $("remaining").textContent=photos.length?pending.length+" liko":"";
+ for(const id of pending)pool.append(card(id));
+ if(!pending.length)pool.append(el("div","placeholder",photos.length?"Visos nuotraukos sudėliotos!":"Įdėkite nuotraukų į img aplanką arba pasirinkite jas įrenginyje."));
+ slots.forEach((id,i)=>{const slot=el("div","slot"),label=el("div","slot-label");
+ slot.addEventListener("dragover",e=>{if(e.dataTransfer.types.includes("text/photo-id")){e.preventDefault();slot.classList.add("drop-target")}});
+ slot.addEventListener("dragleave",()=>slot.classList.remove("drop-target"));
+ slot.addEventListener("drop",e=>{const raw=e.dataTransfer.getData("text/photo-id");if(raw!==""){e.preventDefault();slot.classList.remove("drop-target");const id=Number(raw);if(Number.isInteger(id)&&photos[id]){selected=id;place(i)}}});
+ label.append(el("span","slot-date",correctOrder()[i].date.label));slot.append(label);if(id===null)slot.append(btn("Įdėti nuotrauką","empty"+(selected!==null?" ready":""),()=>place(i)));else slot.append(card(id,i));timeline.append(slot)});
+ const placed=slots.filter(x=>x!==null).length;
+ $("progress").textContent=placed+" / "+photos.length;$("timelineCount").textContent=placed+" iš "+photos.length+" sudėliota";$("progressFill").style.width=(photos.length?100*placed/photos.length:0)+"%";
+ $("check").disabled=$("checkTop").disabled=!photos.length||placed!==photos.length||locked();
+ $("undo").disabled=!undoStack.length||locked();$("solution").disabled=!checked||solved;$("retry").disabled=!checked;$("restart").disabled=!album.length;
+ updateLive();resultView();historyView();
+}
+function hasProgress(){return slots.some(x=>x!==null)||moves>0}
+// Data imama tik iš pavadinimo; jei metų jame nėra, paklausiama.
+function validDate(y,m,d){return parseDate(`${y}-${m}-${d}`)}
+function nameDate(name){const m=name.match(/(?<!\d)((?:19|20)\d\d)[-_.]?(0[1-9]|1[0-2])[-_.]?(0[1-9]|[12]\d|3[01])(?!\d)/);return m?validDate(m[1],m[2],m[3]):null}
+// Metai bet kurioje pavadinimo vietoje (fotoaparato numeriai, pvz. IMG_2008, neskaitomi)
+function yearDate(name){const m=name.replace(ext,"").replace(/^(IMG|DSC|DSCN|DSCF|P)[-_]?\d{4}(?!\d)/i,"").match(/(?<!\d)(?:19|20)\d\d(?!\d)/);return m?parseDate(m[0]):null}
+function askDate(item){return new Promise(resolve=>{
+ const d=el("dialog"),img=el("img"),input=el("input");
+ d.style.cssText="max-width:92vw;text-align:center;padding:16px;border-radius:12px";
+ img.src=item.url;img.style.cssText="max-width:100%;max-height:50vh";
+ input.placeholder="pvz. 1998 arba 2004-07-12";input.style.cssText="display:block;width:100%;box-sizing:border-box;margin:10px 0;padding:10px;font-size:16px";
+ const done=v=>{d.remove();resolve(v)};
+ const ok=btn("Išsaugoti datą","",()=>{const date=parseDate(input.value.trim());if(date)done(date);else{input.value="";input.placeholder="Neteisinga data, pvz. 2004-07-12"}});
+ input.onkeydown=e=>{if(e.key==="Enter")ok.click()};
+ d.oncancel=()=>done(null);
+ d.append(img,el("p","","Kada daryta ši nuotrauka? ("+item.name+")"),input,ok,btn("Praleisti","secondary",()=>done(null)));
+ document.body.append(d);d.showModal();
+})}
+async function load(entries,mode){
+ const valid=[],bad=[];
+ $("status").textContent="Nuotraukos skaitomos…";
+ for(const item of entries){
+  if(!ext.test(item.name))continue;
+  const date=parseDate(item.name)||nameDate(item.name)||yearDate(item.name)||await askDate(item);
+  if(!date){bad.push(item.name);continue}
+  valid.push({name:item.name,url:item.url,date});
+ }
+ album=valid;source=mode;$("status").textContent=`${album.length} nuotraukų įkelta.`+(bad.length?` Praleista ${bad.length}: ${bad.join(", ")}`:"");reset()
+}
+// GitHub Pages yra statinis hostingas: nuotraukos pasirenkamos tiesiai naršyklėje.
+function loadFiles(files){
+ if(!files.length)return;
+ if(hasProgress()&&!confirm("Pakeisti nuotraukas? Dabartinis raundas bus prarastas."))return;
+ for(const u of objectUrls)URL.revokeObjectURL(u);objectUrls=[];
+ const entries=Array.from(files).filter(f=>ext.test(f.name)).map(f=>{const url=URL.createObjectURL(f);objectUrls.push(url);return {name:f.name,url,file:f}});load(entries,"files");
+}
+let previousRound=$("round").value;
+$("round").onchange=()=>{if(hasProgress()&&!confirm("Pakeisti raundo dydį? Dabartinis raundas bus prarastas.")){$("round").value=previousRound;return}previousRound=$("round").value;reset()};
+$("folder").onchange=e=>{loadFiles(e.target.files);e.target.value=""};
+$("files").onchange=e=>{loadFiles(e.target.files);e.target.value=""};
+$("toTimeline").onclick=$("selectionJump").onclick=()=>$("timelineSection").scrollIntoView({behavior:"smooth"});
+$("toPhotos").onclick=()=>$("photoSection").scrollIntoView({behavior:"smooth"});
+$("cancelSelection").onclick=()=>{selected=null;render()};
+$("undo").onclick=undo;
+$("check").onclick=$("checkTop").onclick=finish;
+$("solution").onclick=()=>{if(!checked)return;slots=correctOrder().map(p=>p.id);selected=null;solved=true;render();$("timelineSection").scrollIntoView({behavior:"smooth"})};
+$("restart").onclick=()=>{if(!hasProgress()||confirm("Pradėti naują raundą?"))reset()};
+$("retry").onclick=()=>{reset(true);$("photoSection").scrollIntoView({behavior:"smooth"})};
+$("clearHistory").onclick=()=>{if(history.length&&confirm("Išvalyti visų raundų istoriją šioje naršyklėje?")){history=[];saveHistory();historyView()}};
+$("closeZoom").onclick=()=>{const d=$("zoom");if(d.close)d.close();else d.removeAttribute("open")};
+$("zoom").onclick=e=>{if(e.target===$("zoom"))$("closeZoom").click()};
+$("prevZoom").onclick=()=>stepZoom(-1);$("nextZoom").onclick=()=>stepZoom(1);
+$("fullscreen").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else alert("Ši naršyklė nepalaiko viso ekrano režimo.")}catch{alert("Viso ekrano režimas šioje naršyklėje nepasiekiamas.")}};
+const dropzone=$("dropzone");
+function acceptDroppedFiles(fileList){const files=Array.from(fileList||[]).filter(f=>ext.test(f.name));if(files.length)loadFiles(files);else $("status").textContent="Nerasta tinkamų nuotraukų. Naudokite JPG, PNG, WEBP, GIF, AVIF arba BMP.";}
+["dragenter","dragover"].forEach(type=>dropzone.addEventListener(type,e=>{e.preventDefault();dropzone.classList.add("dragover")}));
+["dragleave","dragend"].forEach(type=>dropzone.addEventListener(type,e=>{e.preventDefault();dropzone.classList.remove("dragover")}));
+dropzone.addEventListener("drop",e=>{e.preventDefault();dropzone.classList.remove("dragover");acceptDroppedFiles(e.dataTransfer.files)});
+dropzone.addEventListener("click",()=>$("files").click());
+dropzone.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("files").click()}});
+setInterval(updateLive,1000);
+$("status").textContent="Pasirinkite nuotraukas arba aplanką. GitHub Pages negali automatiškai nuskaityti img aplanko.";render();
+// Nuotraukos, įkeltos į repozitorijos img aplanką ir surašytos photos.js faile
+if(window.PHOTOS&&window.PHOTOS.length)load(window.PHOTOS.map(n=>({name:n,url:"img/"+encodeURIComponent(n)})),"img");
+// Aplanko langas, kur naršyklė jį palaiko; kitur lieka įprastas pasirinkimas
+if(window.showDirectoryPicker)document.querySelector('label[for="folder"]').onclick=async e=>{
+ e.preventDefault();
+ try{
+  const dir=await window.showDirectoryPicker(),files=[];
+  for await(const h of dir.values())if(h.kind==="file"&&ext.test(h.name))files.push(await h.getFile());
+  if(files.length)loadFiles(files);else $("status").textContent="Šiame aplanke nuotraukų nerasta.";
+ }catch(err){if(err.name!=="AbortError")$("folder").click()}
+};
+
+</script>
+</body>
+</html>
